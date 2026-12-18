@@ -81,6 +81,18 @@ def parse_run(run_text: str):
     memory_usage_match = re.search(r'Maximum memory used: (\d+) MB', run_text)
     memory_usage = int(memory_usage_match.group(1)) if memory_usage_match else None
     
+    if final_time is None:
+        match = re.search(r'Final Time:\s*((\d|\.)+)', run_text, re.IGNORECASE)
+        final_time = float(match.group(1)) if match else None
+    
+    if final_cost is None:
+        match = re.search(r'Best Cost:\s*((\d|\.)+)', run_text, re.IGNORECASE)
+        final_cost = int(match.group(1)) if match else None
+    
+    if enumerated_nodes is None:
+        match = re.search(r'Enumerated Nodes:\s*((\d|\.)+)', run_text)
+        enumerated_nodes = int(match.group(1)) if match else None
+    
     # During reserch more parameters might be needed to make a meaningful conclusion, or formatting in the log file might change, so just update it accordingly
     return ParsedRun(
         instance = instance,
